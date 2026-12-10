@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sistema escolar fictício para matrículas e gerenciamento de notas.">
+  <title>NotaCerta | Gestão Escolar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="NotaCerta - início">
+        <span class="brand-mark">N</span>
+        <span><strong>NotaCerta</strong><small>GESTÃO ESCOLAR</small></span>
+      </a>
+      <div class="school-chip"><span class="school-icon">⌂</span><span><b>Escola Modelo</b><small>Ano letivo 2026</small></span></div>
+      <p class="nav-label">MENU PRINCIPAL</p>
+      <nav>
+        <button class="nav-item active" data-view="inicio"><span>▦</span> Visão geral</button>
+        <button class="nav-item" data-view="alunos"><span>♙</span> Alunos e matrículas</button>
+        <button class="nav-item" data-view="notas"><span>▤</span> Gerenciamento de notas</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span>✦</span><b>Organize sua escola</b><p>Cadastre alunos e acompanhe o desempenho em um só lugar.</p></div>
+        <small class="version">Projeto acadêmico • Dados fictícios</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">SISTEMA DE GESTÃO</p><h1 id="page-title">Visão geral</h1></div>
+        <div class="top-actions"><span class="today" id="today"></span><span class="avatar">AD</span><span class="admin-label">Administrador<small>Secretaria escolar</small></span></div>
+      </header>
+
+      <section class="view active" id="view-inicio">
+        <div class="welcome">
+          <div><p class="eyebrow light">BEM-VINDO AO NOTACERTA</p><h2>Educação organizada,<br>resultados em destaque.</h2><p>Gerencie matrículas e acompanhe as notas dos estudantes com facilidade.</p></div>
+          <div class="welcome-art" aria-hidden="true"><span class="art-circle">✓</span><span class="art-book">▤</span><span class="art-star">✦</span></div>
+        </div>
+        <div class="stats">
+          <article class="stat-card"><div class="stat-icon purple">♙</div><span>ALUNOS CADASTRADOS</span><strong id="stat-students">0</strong><small>Registros no sistema</small></article>
+          <article class="stat-card"><div class="stat-icon blue">▤</div><span>MATRÍCULAS ATIVAS</span><strong id="stat-enrolled">0</strong><small>Vínculos escolares</small></article>
+          <article class="stat-card"><div class="stat-icon green">✓</div><span>MÉDIA GERAL</span><strong id="stat-average">—</strong><small>Notas lançadas</small></article>
+          <article class="stat-card"><div class="stat-icon orange">✎</div><span>NOTAS REGISTRADAS</span><strong id="stat-grades">0</strong><small>Por disciplina</small></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel"><div class="panel-heading"><div><h3>Alunos recentes</h3><p>Últimos estudantes cadastrados</p></div><button class="text-button" data-go="alunos">Ver todos →</button></div><div class="table-wrap"><table><thead><tr><th>ALUNO</th><th>MATRÍCULA</th><th>SÉRIE</th><th>STATUS</th></tr></thead><tbody id="recent-table"></tbody></table></div></section>
+          <section class="panel quick-panel"><div class="panel-heading"><div><h3>Acesso rápido</h3><p>Atalhos do sistema</p></div></div><button class="quick-action" data-action="new-student"><span class="quick-icon purple">＋</span><span><b>Nova matrícula</b><small>Cadastrar um estudante</small></span><i>→</i></button><button class="quick-action" data-action="new-grade"><span class="quick-icon blue">✎</span><span><b>Lançar nota</b><small>Registrar nota de disciplina</small></span><i>→</i></button><div class="tip"><b>Dica</b><p>Os dados ficam salvos neste navegador. Atualizar a página não apaga seus registros.</p></div></section>
+        </div>
+      </section>
+
+      <section class="view" id="view-alunos">
+        <div class="section-intro"><div><h2>Alunos e matrículas</h2><p>Cadastre, pesquise, edite ou remova estudantes.</p></div><button class="primary-btn" id="add-student">＋ Nova matrícula</button></div>
+        <div class="panel">
+          <div class="toolbar"><div class="searchbox"><span>⌕</span><input id="student-search" type="search" placeholder="Buscar por nome, matrícula ou turma..."></div><span class="result-count" id="student-count">0 alunos</span></div>
+          <div class="table-wrap"><table><thead><tr><th>ESTUDANTE</th><th>MATRÍCULA</th><th>TURMA / SÉRIE</th><th>RESPONSÁVEL</th><th>STATUS</th><th>AÇÕES</th></tr></thead><tbody id="students-table"></tbody></table></div>
+          <div class="empty-state hidden" id="students-empty"><span>♙</span><b>Nenhum aluno encontrado</b><p>Cadastre uma matrícula ou ajuste sua pesquisa.</p></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-notas">
+        <div class="section-intro"><div><h2>Gerenciamento de notas</h2><p>Consulte o desempenho e registre avaliações por disciplina.</p></div><button class="primary-btn" id="add-grade">＋ Lançar nota</button></div>
+        <div class="grade-summary"><div><span>MÉDIA DAS AVALIAÇÕES</span><strong id="grade-average">—</strong></div><div><span>AVALIAÇÕES LANÇADAS</span><strong id="grade-total">0</strong></div><div><span>ALUNOS COM NOTAS</span><strong id="graded-students">0</strong></div></div>
+        <div class="panel">
+          <div class="toolbar"><div class="searchbox"><span>⌕</span><input id="grade-search" type="search" placeholder="Buscar aluno ou disciplina..."></div><select id="subject-filter" aria-label="Filtrar por disciplina"><option value="">Todas as disciplinas</option><option>Matemática</option><option>Português</option><option>História</option><option>Geografia</option><option>Ciências</option><option>Inglês</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>ALUNO</th><th>DISCIPLINA</th><th>AVALIAÇÃO</th><th>NOTA</th><th>DATA</th><th>AÇÕES</th></tr></thead><tbody id="grades-table"></tbody></table></div>
+          <div class="empty-state hidden" id="grades-empty"><span>▤</span><b>Nenhuma nota encontrada</b><p>Use “Lançar nota” para adicionar uma avaliação.</p></div>
+        </div>
+        <p class="grade-note">Referência: notas de 0 a 10. A média é calculada com base nas avaliações cadastradas.</p>
+      </section>
+
+      <footer>NotaCerta <span>•</span> Sistema demonstrativo para fins educacionais. Utilize somente dados fictícios.</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="student-modal">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="student-modal-title">
+      <div class="modal-heading"><div><p class="eyebrow">CADASTRO ESCOLAR</p><h2 id="student-modal-title">Nova matrícula</h2></div><button class="close-btn" data-close="student-modal" aria-label="Fechar">×</button></div>
+      <form id="student-form">
+        <input type="hidden" id="student-id">
+        <div class="form-grid">
+          <label class="full">Nome completo *<input id="student-name" required minlength="3" maxlength="80" placeholder="Ex.: Ana Souza"></label>
+          <label>Matrícula *<input id="student-enrollment" required maxlength="20" placeholder="Ex.: 2026-001"></label>
+          <label>Turma / série *<select id="student-class" required><option value="">Selecione</option><option>1º ano A</option><option>1º ano B</option><option>2º ano A</option><option>2º ano B</option><option>3º ano A</option><option>3º ano B</option></select></label>
+          <label class="full">Nome do responsável *<input id="student-guardian" required minlength="3" maxlength="80" placeholder="Nome do responsável"></label>
+          <label>Data de nascimento<input id="student-birth" type="date"></label>
+          <label>Status<select id="student-status"><option>Ativo</option><option>Inativo</option></select></label>
+        </div>
+        <p class="form-hint">* Campos obrigatórios. Os dados são armazenados apenas neste navegador.</p>
+        <div class="modal-actions"><button type="button" class="secondary-btn" data-close="student-modal">Cancelar</button><button type="submit" class="primary-btn">Salvar matrícula</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="grade-modal">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="grade-modal-title">
+      <div class="modal-heading"><div><p class="eyebrow">REGISTRO ACADÊMICO</p><h2 id="grade-modal-title">Lançar nota</h2></div><button class="close-btn" data-close="grade-modal" aria-label="Fechar">×</button></div>
+      <form id="grade-form">
+        <input type="hidden" id="grade-id">
+        <div class="form-grid">
+          <label class="full">Estudante *<select id="grade-student" required><option value="">Selecione um aluno</option></select></label>
+          <label>Disciplina *<select id="grade-subject" required><option value="">Selecione</option><option>Matemática</option><option>Português</option><option>História</option><option>Geografia</option><option>Ciências</option><option>Inglês</option></select></label>
+          <label>Tipo de avaliação *<select id="grade-assessment" required><option value="">Selecione</option><option>Prova</option><option>Trabalho</option><option>Atividade</option><option>Projeto</option></select></label>
+          <label>Nota (0 a 10) *<input id="grade-value" type="number" required min="0" max="10" step="0.1" placeholder="Ex.: 8,5"></label>
+          <label>Data da avaliação *<input id="grade-date" type="date" required></label>
+        </div>
+        <p class="form-hint">A nota deve estar entre 0 e 10. Cadastre primeiro um aluno para lançar notas.</p>
+        <div class="modal-actions"><button type="button" class="secondary-btn" data-close="grade-modal">Cancelar</button><button type="submit" class="primary-btn">Salvar nota</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
